@@ -13,7 +13,6 @@ import RequireError from "../../validation/requireError";
 
 
 const ProfileFields = ({ label, dataType, value, editAble, options, id, fieldName }) => {
-    const [isAuthenticated, isLoading] = useAuth();
     const [fieldType, setFieldType] = useState('text');
     const inputRef = useRef(null);
     const selectRef = useRef(null);
