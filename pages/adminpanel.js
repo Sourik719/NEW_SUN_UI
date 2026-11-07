@@ -15,7 +15,7 @@ const AdminPanel = () => {
     const [limit, setLimit] = useState(10);
     const [pagination, setPagination] = useState(null);
 
-    const [isAuthenticated, isAuthLoading,isAdmin] = useAuth();
+    const [isAuthenticated, isAdmin,isLoading] = useAuth();
     const [loading, setLoading] = useState(false);
 
     const [httpRequest] = useHttp();

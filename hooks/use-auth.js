@@ -1,79 +1,58 @@
 
-import { memberActions } from '@/store/member-slice';
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useHttp } from './use-http';
+import { memberActions } from "@/store/member-slice";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useHttp } from "./use-http";
 
 export const useAuth = () => {
     const dispatch = useDispatch();
-    const [httpRequest] = useHttp();
-
-    const { token, member } = useSelector((state) => state.member);
+    const { token } = useSelector(state => state.member);
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [isAuthLoading, setIsAuthLoading] = useState(true);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [isAuthLoading, setIsAuthLoading] = useState(true);
+
+    const [httpRequest] = useHttp();
 
     useEffect(() => {
         let cancelled = false;
 
-        const persistAuthentication = async () => {
-            setIsAuthLoading(true);
+        const authenticate = async () => {
+            // Restore token from localStorage first
+            if (!token) {
+                const savedToken = localStorage.getItem("jwt-token");
+
+                if (savedToken) {
+                    dispatch(memberActions.setToken(savedToken));
+                    return;
+                }
+
+                dispatch(memberActions.clearMember());
+                setIsAuthenticated(false);
+                setIsAdmin(false);
+                setIsAuthLoading(false);
+                return;
+            }
 
             try {
-                const savedToken = localStorage.getItem('jwt-token');
-
-                if (!savedToken) {
-                    dispatch(memberActions.clearMember());
-
-                    if (!cancelled) {
-                        setIsAuthenticated(false);
-                        setIsAdmin(false);
-                    }
-
-                    return;
-                }
-
-                // Reuse already-restored authentication state.
-                if (
-                    token === savedToken &&
-                    member &&
-                    member._id
-                ) {
-                    if (!cancelled) {
-                        setIsAuthenticated(true);
-                        setIsAdmin(member.designation === 'Admin');
-                    }
-
-                    return;
-                }
-
-                // Validate the saved token with the backend.
-                const { data } = await httpRequest(
-                    '/authenticate',
-                    'GET',
-                    null
-                );
-
-                if (!data?.member) {
-                    throw new Error('Authentication failed.');
-                }
+                const { data } = await httpRequest("/authenticate");
 
                 if (cancelled) return;
 
-                dispatch(memberActions.setToken(savedToken));
                 dispatch(memberActions.setMember(data.member));
 
                 setIsAuthenticated(true);
-                setIsAdmin(data.member.designation === 'Admin');
-            } catch (error) {
-                if (!cancelled) {
-                    localStorage.removeItem('jwt-token');
-                    dispatch(memberActions.clearMember());
+                setIsAdmin(data.member.designation === "Admin");
 
-                    setIsAuthenticated(false);
-                    setIsAdmin(false);
-                }
+            } catch (error) {
+                if (cancelled) return;
+
+                localStorage.removeItem("jwt-token");
+                dispatch(memberActions.clearMember());
+
+                setIsAuthenticated(false);
+                setIsAdmin(false);
+
             } finally {
                 if (!cancelled) {
                     setIsAuthLoading(false);
@@ -81,13 +60,13 @@ export const useAuth = () => {
             }
         };
 
-        persistAuthentication();
+        authenticate();
 
         return () => {
             cancelled = true;
         };
-    }, [dispatch, httpRequest, token, member]);
 
+    }, [token]);
 
-    return [isAuthenticated, isAuthLoading, isAdmin];
+    return [isAuthenticated, isAdmin, isAuthLoading];
 };

@@ -17,7 +17,7 @@ const ContributionPage = () => {
     const router = useRouter();
 
     const [httpRequest, isLoading] = useHttp();
-    const [isAuthenticated, isAuthLoading] = useAuth();
+    const [isAuthenticated, isAdmin, isAuthLoading] = useAuth();
     const { catchAsync } = useAsync();
     const { member } = useSelector((state) => state.member);
 
@@ -33,12 +33,13 @@ const ContributionPage = () => {
 
     // Redirect only after authentication has finished loading.
     useEffect(() => {
+        console.log(isAuthenticated, isAuthLoading, member);
         if (!router.isReady || isAuthLoading) return;
 
-        if (!isAuthenticated) {
+        if (!isAuthenticated ) {
             router.replace('/login');
         }
-    }, [router.isReady, router, isAuthenticated, isAuthLoading]);
+    }, [router.isReady, router,isAuthenticated, isAuthLoading]);
 
     // Set the next contribution start date.
     useEffect(() => {
