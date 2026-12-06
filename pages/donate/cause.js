@@ -23,6 +23,7 @@ const DonatePage = () => {
         { value: 'Project Sunshine', label: 'Project Sunshine' },
         { value: 'Project Udaan', label: 'Project UDAAN' },
         { value: 'Project SURAKSHA ', label: 'Project SURAKSHA' },
+        { value: "Winter's Smile", label: "Winter's Smile" },
         { value: 'Charity', label: 'General Donation' }
     ];
 
