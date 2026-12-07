@@ -82,14 +82,16 @@ const ForgetPassword = ({ onCancel }) => {
     return (
         <div className="w-full sm:w-[550px] absolute z-10 top-20 sm:top-1/4 p-2 my-5">
             <div className="relative bg-white text-center flex flex-col justify-center items-center shadow rounded-md p-5">
-                <button className="absolute right-4 top-4" onClick={onCancel}>
+                <button type="button" className="absolute right-4 top-4 rounded p-2 text-slate-600 hover:bg-stone-100" onClick={onCancel} aria-label="Close password reset">
                     <FaXmark />
                 </button>
                 <h4 className="text-3xl p-3 my-2">Reset your password</h4>
                 <div className="w-full flex flex-row  sm:items-center justify-center">
+                    <label className="sr-only" htmlFor="reset-email">Email address</label>
                     <input
                         type="email"
-                        id="emailInput"
+                        id="reset-email"
+                        autoComplete="email"
                         placeholder="Enter your email address"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -112,11 +114,14 @@ const ForgetPassword = ({ onCancel }) => {
                             {arrayOfSix.map((_, index) => (
                                 <input
                                     ref={otpRefs.current[index]}
+                                    id={`reset-code-${index + 1}`}
                                     key={index}
+                                    aria-label={`Verification code digit ${index + 1}`}
                                     value={otp[index] || ''}
                                     onChange={(event) => otpChangeHandler(event, index)}
                                     onKeyDown={(event) => otpKeyDownHandler(event, index)}
                                     maxLength="1"
+                                    inputMode="numeric"
                                     disabled={otpVerified}
                                     autoComplete="off"
                                     className="w-8 h-8 sm:w-9 sm:h-9 text-2xl text-center border-b border-gray-300  focus:outline-none focus:border-blue-500 mx-0.5 sm:mx-1 "
@@ -139,10 +144,11 @@ const ForgetPassword = ({ onCancel }) => {
                     <div className="flex flex-col w-full my-3 justify-center items-center">
                         <div className="w-full my-1">
                             <div className="flex flex-row items-center mb-2">
-                                <span className="font-bold w-1/4">New password:</span>
+                                <label htmlFor="reset-new-password" className="font-bold w-1/4">New password:</label>
                                 <input
+                                    id="reset-new-password"
                                     type={!passwordShowed ? 'password' : 'text'}
-                                    title="Use at least 8 characters with uppercase, lowercase, number, and special character."
+                                    aria-describedby="reset-password-hint"
                                     value={password}
                                     placeholder="New password"
                                     disabled={isLoading}
@@ -150,14 +156,16 @@ const ForgetPassword = ({ onCancel }) => {
                                     className={`w-2/3 px-3 py-2 border-b focus:outline-none focus:border-blue-500 mx-1`}
                                     required
                                 />
-                                <button className="text-slate-300 absolute right-8 z-10" onClick={() => setPasswordShowed(!passwordShowed)}>
+                                <button type="button" className="text-slate-500 absolute right-8 z-10" onClick={() => setPasswordShowed(!passwordShowed)} aria-label={passwordShowed ? 'Hide new password' : 'Show new password'}>
                                     {passwordShowed ? <FaEye /> : <FaEyeSlash />}
                                 </button>
 
                             </div>
+                            <p id="reset-password-hint" className="mb-2 text-left text-xs text-slate-500">Use at least 8 characters with uppercase and lowercase letters, a number, and a special character.</p>
                             <div className="flex flex-row  items-center my-2">
-                                <span className="font-bold w-1/4"> Confirm password:</span>
+                                <label htmlFor="reset-confirm-password" className="font-bold w-1/4"> Confirm password:</label>
                                 <input
+                                    id="reset-confirm-password"
                                     type={confirmPasswordShowed ? 'text' : 'password'}
                                     placeholder="Confirm password"
                                     value={confirmPassword}
@@ -166,13 +174,13 @@ const ForgetPassword = ({ onCancel }) => {
                                     className={`w-2/3 px-3 py-2 border-b focus:outline-none focus:border-blue-500 mx-1`}
                                     required
                                 />
-                                <button className="text-slate-300 absolute right-8 z-10" onClick={() => setConfirmPasswordShowed(!confirmPasswordShowed)}>
-                                    {passwordShowed ? <FaEye /> : <FaEyeSlash />}
+                                <button type="button" className="text-slate-500 absolute right-8 z-10" onClick={() => setConfirmPasswordShowed(!confirmPasswordShowed)} aria-label={confirmPasswordShowed ? 'Hide confirmation password' : 'Show confirmation password'}>
+                                    {confirmPasswordShowed ? <FaEye /> : <FaEyeSlash />}
                                 </button>
 
                             </div>
                         </div>
-                        <button className="w-[200px] bg-green-500 p-2 items-center hover:bg-green-700 text-white mt-1 rounded-md shadow-md" onClick={resetPassword}>
+                        <button type="button" className="w-[200px] bg-green-500 p-2 items-center hover:bg-green-700 text-white mt-1 rounded-md shadow-md disabled:cursor-not-allowed disabled:opacity-60" onClick={resetPassword} disabled={isLoading}>
                             Update Password
                         </button>
                     </div>}

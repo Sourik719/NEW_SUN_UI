@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import Image from "next/image";
+import Reveal from "./Reveal";
 
 const trustSignals = [
     { label: "Registered", value: "Section 8 Company" },
@@ -11,7 +11,7 @@ const Purpose = () => {
     return (
         <section className="w-full bg-white px-5 py-16 sm:px-8">
             <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-                <div>
+                <Reveal>
                     <p className="text-sm font-bold uppercase tracking-wide text-orange-600">About Team New Sun Foundation</p>
                     <h2 className="mt-3 text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">
                         We turn community kindness into practical support.
@@ -27,13 +27,9 @@ const Purpose = () => {
                             </div>
                         ))}
                     </div>
-                </div>
+                </Reveal>
 
-            <motion.div
-                initial={{ opacity: 0, x: -100 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ ease: "easeOut", duration: 2 }}
-            >
+            <Reveal delay={0.12} y={18}>
                     <div className="relative min-h-[420px] overflow-hidden rounded-md shadow-xl">
                     <Image
                         className="object-cover"
@@ -48,7 +44,7 @@ const Purpose = () => {
                             <p className="mt-2 text-sm leading-6 text-stone-200">Every initiative is built around dignity, participation, and visible community impact.</p>
                         </div>
                     </div>
-            </motion.div>
+            </Reveal>
             </div>
         </section>
     );

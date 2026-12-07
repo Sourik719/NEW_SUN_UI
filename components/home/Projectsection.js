@@ -1,7 +1,7 @@
 import { projectDetails } from "@/data/projects"
-import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
+import Reveal from "./Reveal"
 const Projects = () => {
     return (
         <section className="w-full bg-stone-50 px-5 py-16 sm:px-8">
@@ -16,16 +16,12 @@ const Projects = () => {
                     </p>
                 </div>
 
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 5 }}
-            >
-                    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {Object.keys(projectDetails).map((key) => {
+                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {Object.keys(projectDetails).map((key, index) => {
                         const project = projectDetails[key];
                         return (
-                                <article key={key} className="group flex h-full flex-col overflow-hidden rounded-md border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                            <Reveal key={key} className="h-full" delay={(index % 3) * 0.08}>
+                                <article className="group flex h-full flex-col overflow-hidden rounded-md border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                                     <div className="relative aspect-[4/3] overflow-hidden">
                                     <Image
                                         src={project.image[0]}
@@ -44,10 +40,10 @@ const Projects = () => {
                                 </Link>
                                     </div>
                                 </article>
+                            </Reveal>
                         );
                     })}
                 </div>
-            </motion.div >
             </div>
         </section>
     )

@@ -1,7 +1,7 @@
 import { useHttp } from "@/hooks/use-http";
-import { motion, useInView } from "framer-motion";
 import { useEffect, useState } from "react";
 import StarRating from "../feedback/starrating";
+import Reveal from "./Reveal";
 
 const fallbackFeedback = [
     {
@@ -23,7 +23,6 @@ const fallbackFeedback = [
 
 const FeedbackCont = () => {
     const [httpRequest, isLoading] = useHttp();
-    const { ref: containerRef, inView } = useInView({ triggerOnce: true });
     const [feedBack, setFeedBack] = useState(fallbackFeedback);
 
     useEffect(() => {
@@ -41,7 +40,7 @@ const FeedbackCont = () => {
     }, []);
 
     return (
-        <section className="w-full bg-white px-5 py-16 sm:px-8" ref={containerRef}>
+        <section className="w-full bg-white px-5 py-16 sm:px-8">
             <div className="mx-auto max-w-7xl">
                 <div className="max-w-3xl">
                     <p className="text-sm font-bold uppercase tracking-wide text-orange-600">Community Voices</p>
@@ -58,19 +57,13 @@ const FeedbackCont = () => {
                     )}
                 {feedBack?.length > 0 &&
                     feedBack.map((feedback, index) => (
-                            <div key={index} ref={inView && containerRef}>
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1 }}
-                                transition={{ duration: 2 }}
-                            >
+                            <Reveal key={index} delay={(index % 3) * 0.07}>
                                     <div className="flex h-full min-h-[230px] flex-col rounded-md border border-stone-200 bg-stone-50 p-6 shadow-sm">
                                     <div className="mt-2"><StarRating totalStars={5} givenStars={feedback.rating} editAble={false} /></div>
                                         <p className="my-5 flex-1 break-words leading-7 text-slate-700">{feedback.content}</p>
                                         <p className="font-extrabold text-slate-950">{feedback.name}</p>
                                 </div>
-                            </motion.div>
-                        </div>
+                            </Reveal>
                     ))}
                 </div>
             </div>

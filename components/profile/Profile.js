@@ -2,7 +2,7 @@ import { bloodGroupOptions, genderOptions } from "@/data/registration";
 import ProfileFields from "./Profilefields";
 import ProfileImage from "./Profileimage";
 
-const Profile = ({ user, id, due, isAuthenticated }) => {
+const Profile = ({ user, id, due, isAuthenticated, canEdit }) => {
     const memberName = `${user.firstname} ${user.lastname}`;
     const isActive = user.status === 'active';
 
@@ -11,7 +11,7 @@ const Profile = ({ user, id, due, isAuthenticated }) => {
             <div className="border-b border-stone-100 bg-slate-950 px-6 py-6 text-white sm:px-8">
                 <p className="text-sm font-bold uppercase tracking-wide text-orange-300">Member Profile</p>
                 <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
-                    <ProfileImage value={user.image?.url} fieldName="image" gender={user.sex} id={id} editAble={isAuthenticated} />
+                    <ProfileImage value={user.image?.url} fieldName="image" gender={user.sex} id={id} editAble={canEdit} />
                     <div className="min-w-0 flex-1">
                         <h1 className="text-3xl font-extrabold leading-tight">{memberName}</h1>
                         <p className="mt-2 break-words text-sm font-medium text-stone-300">{user.email}</p>
@@ -33,18 +33,18 @@ const Profile = ({ user, id, due, isAuthenticated }) => {
                 <div className="rounded-md border border-stone-200 bg-stone-50 p-4">
                     <p className="mb-3 text-xs font-bold uppercase tracking-wide text-orange-600">Personal Information</p>
                     <div className="grid gap-3 sm:grid-cols-2">
-                        <ProfileFields value={user.firstname} label="First Name" dataType="Text" editAble={isAuthenticated} id={id} fieldName="firstname" />
-                        <ProfileFields value={user.lastname} label="Last Name" dataType="Text" editAble={isAuthenticated} id={id} fieldName="lastname" />
+                        <ProfileFields value={user.firstname} label="First Name" dataType="Text" editAble={canEdit} id={id} fieldName="firstname" />
+                        <ProfileFields value={user.lastname} label="Last Name" dataType="Text" editAble={canEdit} id={id} fieldName="lastname" />
                         <div className="sm:col-span-2">
                             <ProfileFields value={user.email} label="Email" dataType="Text" editAble={false} id={id} fieldName="email" />
                         </div>
                         <div className="sm:col-span-2">
-                            <ProfileFields value={user.address} label="Address" dataType="Text" editAble={isAuthenticated} id={id} fieldName="address" />
+                            <ProfileFields value={user.address} label="Address" dataType="Text" editAble={canEdit} id={id} fieldName="address" />
                         </div>
-                        <ProfileFields value={user.phone} label="Phone Number" dataType="Text" editAble={isAuthenticated} id={id} fieldName="phone" />
-                        <ProfileFields value={user.dob} label="Date of Birth" dataType="date" editAble={isAuthenticated} id={id} fieldName="dob" />
-                        <ProfileFields value={user.sex} label="Gender" dataType="Select" editAble={isAuthenticated} options={genderOptions} id={id} fieldName="sex" />
-                        <ProfileFields value={user.bloodGroup || "Not selected"} label="Blood Group" dataType="Select" editAble={isAuthenticated} options={bloodGroupOptions} id={id} fieldName="bloodGroup" />
+                        <ProfileFields value={user.phone} label="Phone Number" dataType="Text" editAble={canEdit} id={id} fieldName="phone" />
+                        <ProfileFields value={user.dob} label="Date of Birth" dataType="date" editAble={canEdit} id={id} fieldName="dob" />
+                        <ProfileFields value={user.sex} label="Gender" dataType="Select" editAble={canEdit} options={genderOptions} id={id} fieldName="sex" />
+                        <ProfileFields value={user.bloodGroup || "Not selected"} label="Blood Group" dataType="Select" editAble={canEdit} options={bloodGroupOptions} id={id} fieldName="bloodGroup" />
                     </div>
                 </div>
 

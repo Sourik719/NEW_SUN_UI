@@ -7,6 +7,8 @@ const Field = ({ label, type = 'text', value, actionCreator, error, options = []
     const fieldRef = useRef();
     const [isShowed, setShowed] = useState(false);
     const toggleHandler = () => setShowed(isShowed => !isShowed);
+    const inputId = `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    const errorId = `${inputId}-error`;
 
     const fieldChangeHandler = e => {
         const value = e.target.value;
@@ -22,21 +24,27 @@ const Field = ({ label, type = 'text', value, actionCreator, error, options = []
 
     const textAreaField = (
         <textarea
+            id={inputId}
             name={label}
             placeholder={label}
             onChange={fieldChangeHandler}
             required
-            className={`w-full rounded-md border px-3 py-3 outline-none transition ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            className={`min-h-28 w-full rounded-md border bg-white px-3 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
         />
     );
 
     const selectField = (
         <select
+            id={inputId}
             name={label}
             value={value}
             onChange={fieldChangeHandler}
             required
-            className={`w-full rounded-md border px-3 py-3 outline-none transition ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            className={`h-12 w-full rounded-md border bg-white px-3 text-slate-900 outline-none transition ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
         >
             <option value='' disabled>{label}</option>
             {options.map((option, i) => (
@@ -48,35 +56,37 @@ const Field = ({ label, type = 'text', value, actionCreator, error, options = []
     const complexField = (
         <div className="w-full relative flex items-center mb-3">
             <input
+                id={inputId}
                 ref={fieldRef}
                 type={type === 'password' && !isShowed ? 'password' : 'text'}
                 name={label}
                 placeholder={label}
                 onChange={fieldChangeHandler}
                 onFocus={fieldFocusHandler}
-                className={`w-full rounded-md border px-3 py-3 outline-none transition ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
+                className={`h-12 w-full rounded-md border bg-white px-3 text-slate-900 outline-none transition placeholder:text-slate-400 ${error ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
                 required
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? errorId : (type === 'password' ? `${inputId}-hint` : undefined)}
             />
             {type === 'password' && (
-                <div className="text-slate-300 absolute right-2 z-10 cursor-pointer" onClick={toggleHandler}>
+                <button type="button" className="absolute right-2 z-10 rounded p-2 text-slate-500 hover:bg-stone-100" onClick={toggleHandler} aria-label={isShowed ? 'Hide password' : 'Show password'}>
                     {isShowed ? <FaEye /> : <FaEyeSlash />}
-                </div>
+                </button>
             )}
         </div>
     );
 
     return (
         <div className="relative my-2 w-full px-2 sm:px-3 group">
-            {value && (
-                <label className="absolute -top-2 left-5 z-10 rounded bg-white px-1 text-xs font-semibold text-slate-600">
+            <label htmlFor={inputId} className="mb-1 ml-1 block text-sm font-semibold text-slate-700">
                     {label}
-                </label>
-            )}
+            </label>
             {type === 'textarea' ? textAreaField : type === 'select' ? selectField : complexField}
+            {type === 'password' && <p id={`${inputId}-hint`} className="mt-1 ml-1 text-xs text-slate-500">Use at least 8 characters, including uppercase and lowercase letters, a number, and a special character.</p>}
             {error && (
-                <label className="absolute left-4 top-11 z-20 rounded-md bg-slate-950 p-2 text-sm text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <p id={errorId} role="alert" className="mt-1 ml-1 text-sm font-semibold text-red-600">
                     {error}
-                </label>)}
+                </p>)}
         </div>
     );
 };

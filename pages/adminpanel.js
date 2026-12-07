@@ -93,21 +93,27 @@ const AdminPanel = () => {
 
                     <div className="mb-6 flex flex-col gap-3 sm:flex-row">
                         <button
+                            type="button"
                             onClick={() => handleLoad('/admin/allMember')}
+                            aria-pressed={endpoint === '/admin/allMember'}
                             className={`rounded-md px-5 py-3 font-bold transition ${endpoint === '/admin/allMember' ? 'bg-orange-600 text-white' : 'border border-stone-300 bg-white text-slate-800 hover:bg-stone-100'}`}
                         >
                             Members
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => handleLoad('/admin/allDonation')}
+                            aria-pressed={endpoint === '/admin/allDonation'}
                             className={`rounded-md px-5 py-3 font-bold transition ${endpoint === '/admin/allDonation' ? 'bg-orange-600 text-white' : 'border border-stone-300 bg-white text-slate-800 hover:bg-stone-100'}`}
                         >
                             Donations
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => handleLoad('/admin/allContribution')}
+                            aria-pressed={endpoint === '/admin/allContribution'}
                             className={`rounded-md px-5 py-3 font-bold transition ${endpoint === '/admin/allContribution' ? 'bg-orange-600 text-white' : 'border border-stone-300 bg-white text-slate-800 hover:bg-stone-100'}`}
                         >
                             Contributions
@@ -115,8 +121,9 @@ const AdminPanel = () => {
                     </div>
 
                     <div className="mb-4 flex items-center gap-3 rounded-md border border-stone-200 bg-white p-4 shadow-sm">
-                        <label className="font-bold text-slate-700">Show top:</label>
+                        <label htmlFor="record-limit" className="font-bold text-slate-700">Rows per page:</label>
                         <select
+                            id="record-limit"
                             className="rounded-md border border-stone-300 px-3 py-2 outline-none focus:border-orange-500"
                             value={limit}
                             onChange={(e) => {
@@ -158,20 +165,24 @@ const AdminPanel = () => {
                     {pagination && !loading && (
                         <div className="mt-6 flex items-center justify-center gap-4">
                             <button
+                                type="button"
                                 onClick={() => setPage((p) => p - 1)}
                                 disabled={page === 1}
+                                aria-label="Go to previous page"
                                 className="rounded-md border border-stone-300 bg-white px-4 py-2 font-bold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Prev
+                                Previous
                             </button>
 
-                            <span className="font-semibold text-slate-700">
+                            <span className="font-semibold text-slate-700" aria-live="polite" aria-atomic="true">
                                 Page {pagination.page} of {pagination.totalPages}
                             </span>
 
                             <button
+                                type="button"
                                 onClick={() => setPage((p) => p + 1)}
                                 disabled={page === pagination.totalPages}
+                                aria-label="Go to next page"
                                 className="rounded-md border border-stone-300 bg-white px-4 py-2 font-bold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 Next

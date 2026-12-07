@@ -65,15 +65,16 @@ const Login = () => {
                         hidden
                     />
                     <div className="mt-5 w-full p-3 sm:w-2/3">
-                        <button className="w-full rounded-md bg-orange-600 p-3 text-center font-bold text-white shadow-lg shadow-orange-600/20 transition hover:bg-orange-700"
+                        <button type="button" className="w-full rounded-md bg-orange-600 p-3 text-center font-bold text-white shadow-lg shadow-orange-600/20 transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
                             onClick={loginHandler}
+                            disabled={isLoading}
                         >
                             {isLoading ? <Loader /> : 'Sign In'}
                         </button>
                     </div>
-                    <div className="mb-2 cursor-pointer text-center text-sm font-bold text-orange-600 hover:text-orange-700" onClick={() => setForgotPassword(true)}>
+                    <button type="button" className="mb-2 rounded text-center text-sm font-bold text-orange-600 hover:text-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-300" onClick={() => setForgotPassword(true)} aria-label="Open password reset">
                         Forgot password?
-                    </div>
+                    </button>
 
                     <div className="text-sm flex justify-center items-center mb-5">
                         <span>Not a member yet?</span>

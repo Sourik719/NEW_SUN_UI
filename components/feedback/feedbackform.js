@@ -82,28 +82,34 @@ const FeedBack = ({ onclick }) => {
             <h2 className='mt-2 text-2xl font-extrabold text-slate-950'>Share your experience</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">Your feedback helps the team improve future events and community work.</p>
             <div className="mt-4">
-                <label className="mb-1 block text-sm font-bold text-slate-700">Rating</label>
+                <label id="feedback-rating-label" className="mb-1 block text-sm font-bold text-slate-700">Rating</label>
                 <StarRating totalStars={5} onStarChange={(star) => setSelectedStars(star)} validationError={validationError.rating} givenStars={0} editAble={true} />
                 {validationError.rating && <p className="text-sm font-semibold text-red-600">{validationError.rating}</p>}
             </div>
-            <label className="mt-3 block text-sm font-bold text-slate-700">Email</label>
+            <label htmlFor="feedback-email" className="mt-3 block text-sm font-bold text-slate-700">Email</label>
             <input
+                id="feedback-email"
                 ref={emailRef}
+                type="email"
+                autoComplete="email"
                 placeholder="Enter your email address"
                 onChange={(event) => handleFieldChange('email', event.target.value)}
                 className={`my-1 w-full rounded-md border px-3 py-3 outline-none transition ${validationError.email ? 'border-red-500 ring-2 ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
             />
             {validationError.email && <p className="text-sm font-semibold text-red-600">{validationError.email}</p>}
-            <label className="mt-3 block text-sm font-bold text-slate-700">Name</label>
+            <label htmlFor="feedback-name" className="mt-3 block text-sm font-bold text-slate-700">Name</label>
             <input
+                id="feedback-name"
                 ref={nameRef}
+                autoComplete="name"
                 placeholder="Enter your name"
                 onChange={(event) => handleFieldChange('name', event.target.value)}
                 className={`my-1 w-full rounded-md border px-3 py-3 outline-none transition ${validationError.name ? 'border-red-500 ring-2 ring-red-100' : 'border-stone-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100'}`}
             />
             {validationError.name && <p className="text-sm font-semibold text-red-600">{validationError.name}</p>}
-            <label className="mt-3 block text-sm font-bold text-slate-700">Experience</label>
+            <label htmlFor="feedback-experience" className="mt-3 block text-sm font-bold text-slate-700">Experience</label>
             <textarea
+                id="feedback-experience"
                 ref={contentRef}
                 placeholder="Tell us what went well or what we can improve"
                 onChange={(event) => handleFieldChange('content', event.target.value)}

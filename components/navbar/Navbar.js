@@ -86,12 +86,13 @@ const Navbar = () => {
                                     <NavDropdown label={'Donate'} items={services} />
                                     <NavLink label={'Gallery'} href={'/gallery'} />
                                     {isAuthenticated && isAdmin && <NavLink label={'Admin Panel'} href={"/adminpanel"} />}
+                                    {isAuthenticated && isMobile && <Account isMobile />}
                                 </section>
                             </div>
                         </div>
-                        <section className="p-2 mx-3 my-1">
+                        <section className={isAuthenticated && isMobile ? 'hidden' : 'p-2 mx-3 my-1'}>
                             {isAuthLoading ? <Loader /> : isAuthenticated
-                                ? <Account />
+                                ? (!isMobile && <Account />)
                                 : <div className={`flex flex-col gap-2 sm:flex-row ${isMobile && 'items-stretch'}`}>
                                     <Link href={'/join-us'} onClick={() => setIsHidden(true)} className={`rounded-md border px-4 py-2 text-center font-bold transition hover:bg-stone-100 ${pathname === '/join-us' ? 'border-slate-900 bg-stone-100 text-slate-950' : 'border-stone-300 text-slate-800'}`}>Join us</Link>
                                     <Link href={'/donate/cause'} onClick={() => setIsHidden(true)} className="rounded-md bg-orange-600 px-4 py-2 text-center font-bold text-white transition hover:bg-orange-700">Donate</Link>

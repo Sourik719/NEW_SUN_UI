@@ -13,6 +13,7 @@ import RequireError from "../../validation/requireError";
 
 
 const ProfileFields = ({ label, dataType, value, editAble, options, id, fieldName }) => {
+    const inputId = `profile-${fieldName}`;
     const [fieldType, setFieldType] = useState('text');
     const inputRef = useRef(null);
     const selectRef = useRef(null);
@@ -103,17 +104,18 @@ const ProfileFields = ({ label, dataType, value, editAble, options, id, fieldNam
 
     return (
         <div className="relative w-full">
-            <label className="mb-1 flex min-h-[20px] items-center justify-between px-1 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <label htmlFor={inputId} className="mb-1 flex min-h-[20px] items-center justify-between px-1 text-xs font-bold uppercase tracking-wide text-slate-500">
                 <span>{label}</span>
             </label>
             {fieldType === 'Select' ? (
                 <div className="relative">
                     <select
+                        id={inputId}
                         value={fieldValue}
                         onChange={handleChange}
                         ref={selectRef}
                         required
-                        className={`w-full appearance-none rounded-md border bg-white px-4 py-3 pr-24 font-semibold text-slate-900 outline-none transition ${editMode ? (!errors ? 'border-orange-500 ring-2 ring-orange-100' : 'border-red-400 ring-2 ring-red-100') : 'border-stone-200'}`}
+                        className={`h-12 w-full appearance-none rounded-md border bg-white px-3 pr-24 font-semibold text-slate-900 outline-none transition ${editMode ? (!errors ? 'border-orange-500 ring-2 ring-orange-100' : 'border-red-400 ring-2 ring-red-100') : 'border-stone-200'}`}
                     >
                         <option value="" disabled>Choose {label.toLowerCase()}</option>
                         {options.map((option) => (
@@ -131,7 +133,8 @@ const ProfileFields = ({ label, dataType, value, editAble, options, id, fieldNam
                 (
                     <div className="relative">
                         <input
-                            className={`w-full rounded-md border px-4 py-3 font-semibold outline-none transition ${editAble ? 'pr-12' : ''} ${editMode ? (!errors ? 'border-orange-500 bg-white text-slate-950 ring-2 ring-orange-100' : 'border-red-400 bg-white text-slate-950 ring-2 ring-red-100') : 'border-stone-200 bg-white text-slate-800 shadow-sm'}`}
+                            id={inputId}
+                            className={`h-12 w-full rounded-md border px-3 font-semibold outline-none transition ${editAble ? 'pr-12' : ''} ${editMode ? (!errors ? 'border-orange-500 bg-white text-slate-950 ring-2 ring-orange-100' : 'border-red-400 bg-white text-slate-950 ring-2 ring-red-100') : 'border-stone-200 bg-white text-slate-800 shadow-sm'}`}
                             readOnly={!editAble || !editMode}
                             value={!editMode ? (dataType === 'date' ? formatDate(finalValue) : finalValue) : (dataType === 'date' ? formatDateInputValue(fieldValue) : fieldValue)}
                             type={!editMode ? 'text' : dataType}

@@ -7,17 +7,20 @@ import { useAuth } from '@/hooks/use-auth';
 import { useHttp } from '@/hooks/use-http';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 
 const profile = () => {
     const router = useRouter();
-    const [isAuthenticated] = useAuth();
+    const [isAuthenticated, isAdmin] = useAuth();
+    const signedInMemberId = useSelector(state => state.member.member?._id);
     const { id } = router.query;
     const [user, setUser] = useState(null);
     const [due, setDue] = useState(null);
     const [contriData, setContriData] = useState(null);
     const [httpRequest, isLoading] = useHttp();
     const { catchAsync } = useAsync();
+    const canEditProfile = isAuthenticated && (isAdmin || signedInMemberId === id);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -51,7 +54,7 @@ const profile = () => {
                     <title>{`${user.firstname} ${user.lastname}`} | Team New Sun Foundation</title>
                 </Head>
                 <main className="mx-auto flex max-w-7xl flex-col items-start justify-center gap-6 lg:flex-row">
-                    <Profile user={user} id={id} due={isAuthenticated ? contriData?.due?.length || 0 : "Not Available"} isAuthenticated={isAuthenticated} />
+                    <Profile user={user} id={id} due={isAuthenticated ? contriData?.due?.length || 0 : "Not Available"} isAuthenticated={isAuthenticated} canEdit={canEditProfile} />
                     {isAuthenticated && <Contribution data={contriData ? contriData : null} />}
                 </main>
 

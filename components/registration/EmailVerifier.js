@@ -60,7 +60,7 @@ const EmailVerifier = ({ fields, onCancel }) => {
 
     return (<div className="absolute w-full sm:w-[550px] z-10 top-50 sm:top-1/4 p-2 my-5">
         <div className="relative bg-white text-center flex flex-col justify-center items-center shadow rounded-md p-5">
-            <button className="absolute right-4 top-4" onClick={onCancel}>
+            <button type="button" className="absolute right-4 top-4 rounded p-2 text-slate-600 hover:bg-stone-100" onClick={onCancel} aria-label="Close email verification">
                 <FaXmark />
             </button>
             <h4 className="text-3xl p-3 my-5">Verify your email</h4>
@@ -68,14 +68,16 @@ const EmailVerifier = ({ fields, onCancel }) => {
             <div className="mb-1">
                 <section className="flex flex-row mb-10 justify-center items-center">
                     {arrayOfSix.map((_, index) => (
-                        <input
+                            <input
                             ref={otpRefs.current[index]}
                             key={index}
+                                aria-label={`Verification code digit ${index + 1}`}
                             value={otp[index] || ''}
                             onChange={(event) => otpChangeHandler(event, index)}
                             onKeyDown={(event) => otpKeyDownHandler(event, index)}
                             maxLength="1"
-                            autoComplete="off"
+                                inputMode="numeric"
+                                autoComplete={index === 0 ? 'one-time-code' : 'off'}
                             className="w-9 sm:w-12 h-9 sm:h-12 text-2xl text-center border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 mx-1"
                         />
                     ))}
@@ -83,8 +85,9 @@ const EmailVerifier = ({ fields, onCancel }) => {
                 <Timer fields={fields} />
             </div>
             <div className="w-full sm:w-1/3 p-3">
-                <button className="w-full bg-blue-500 p-2 text-center rounded-lg hover:bg-blue-700 focus:bg-blue-700 text-white transition-colors duration-300"
+                <button type="button" className="w-full bg-blue-500 p-2 text-center rounded-lg hover:bg-blue-700 focus:bg-blue-700 text-white transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={emailVerificationHandler}
+                    disabled={isLoading}
                 >
                     {isLoading ? <Loader /> : 'Verify Email'}
                 </button>
